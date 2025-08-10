@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For You ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<style>
+    body {
+        margin: 0;
+        font-family: 'Pacifico', cursive;
+        background: linear-gradient(to bottom right, #ffe4ec, #fff7f0);
+        color: #ff4d6d;
+        text-align: center;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 8vw;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 5vw;
+        margin-top: 0;
+    }
+
+    #loveLetter {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 700px;
+    margin: 20px auto;
+    color: #333;
+    font-family: Arial, sans-serif;
+    font-size: 1.2rem;
+    white-space: pre-wrap;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-right: 3px solid #ff4d6d; /* caret */
+    overflow: hidden;
+    animation: blinkCaret 0.7s step-end infinite;
+}
+@keyframes blinkCaret {
+    from, to { border-color: transparent; }
+    50% { border-color: #ff4d6d; }
+}
+
+    button {
+        background-color: #ff4d6d;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-size: 1rem;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+
+    button:hover {
+        background-color: #ff1f4b;
+    }
+
+    #compliment {
+        font-size: 1.5rem;
+        margin-top: 15px;
+    }
+
+    @media (max-width: 600px) {
+        h1 {
+            font-size: 12vw;
+        }
+        p {
+            font-size: 6vw;
+        }
+        #loveLetter {
+            font-size: 1rem;
+            padding: 15px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<h1>Hi Chanda ❤️</h1>
+<p>The girl of my dreams ✨<br>
+The love of my life 💕</p>
+
+<div id="loveLetter"></div>
+
+<button onclick="showCompliment()">Give me a compliment 💌</button>
+<div id="compliment"></div>
+
+<script>
+    // Typewriter effect for love letter
+    const letterText = `My Hani,\n\nIdk where to begin, what to say and how to tell you that I love you. Mera din poora hi nahi hota jab tak aapse baat na ho, jab tak aapko na dekhooon, jab tak aapki awaaz na sunoon. My nights are incomplete until I hear I love you from you. I love you so fucking much hani that even words cant describe, I wish I could take you inside my head so you know how I feel about you. All I'd say is that I'm sorry for hurting you, ik I'm not perfect but i promise im trying. I want to lay the world at your feet, I want to love you like you've never been loved before. I hope and pray that may I live long enough so that I get to see the day I can call you my wife \n I love you.\n\nWith all my love,\nYour Jaanu ❤️`;
+
+    let i = 0;
+    function typeWriter() {
+        if (i < letterText.length) {
+            document.getElementById("loveLetter").innerHTML += letterText.charAt(i);
+            i++;
+            setTimeout(typeWriter, 80);
+        }
+    }
+    typeWriter();
+
+    // Compliment generator
+    const compliments = [
+        "You are the sweetest soul that I have ever met 🌟",
+        "I’m lucky to have you 💕",
+        "You are my happiest thought ❤️",
+        "Your snaps make my day and night 😊",
+        "you are my first and last thought of the day ✨",
+        "Talking to you makes me feel thousand times better 🎁",
+        "you cater me even when you say you wont 🍯 ",
+        "you made me believe in myself 💞",
+        "you are the reason i fought my traumas 🤗",
+        "you made do things ive never done before 🌸",
+        "you made me believe in love again ❤️‍🔥",
+        "you make me push myself to new limits 💖"
+    ];
+     
+
+
+
+
+    function showCompliment() {
+        const randomIndex = Math.floor(Math.random() * compliments.length);
+        document.getElementById("compliment").textContent = compliments[randomIndex];
+    }
+</script>
+
+</body>
+</html>
